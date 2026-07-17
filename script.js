@@ -13,7 +13,7 @@ let stream = null;
 let currentPhoto = null;
 let facingMode = 'environment';
 const PHOTOGRAPHER_CHAT_ID = '826237808'; // ⚠️ ЗАМЕНИТЕ на реальный ID
-const BOT_TOKEN = 'ВАШ_ТОКЕН_БОТА8943954159:AAF1PWd2I1kEBdR73-ER9Yw1Xe4p5WchSAQ'; // ⚠️ ЗАМЕНИТЕ на реальный токен
+const BOT_TOKEN = '8943954159:AAF1PWd2I1kEBdR73-ER9Yw1Xe4p5WchSAQ'; // ⚠️ ЗАМЕНИТЕ на реальный токен
 
 // ========== НАВИГАЦИЯ ==========
 function showScreen(screenId) {
