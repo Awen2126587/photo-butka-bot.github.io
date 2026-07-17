@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Свадебная фото-будка</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Главный экран -->
+        <div id="mainScreen" class="screen active">
+            <div class="header">
+                <h1 class="couple-names">
+                    <span>Александр</span>
+                    <span class="ampersand">&</span>
+                    <span>Екатерина</span>
+                </h1>
+                <p class="date">15 июня 2026</p>
+                <div class="divider">
+                    <span class="line"></span>
+                    <span class="heart">💕</span>
+                    <span class="line"></span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="openCamera()">
+                    <span class="btn-icon">📸</span>
+                    <span>Сделать фото</span>
+                </button>
+                <button class="btn btn-secondary" onclick="openGallery()">
+                    <span class="btn-icon">🖼</span>
+                    <span>Выбрать из галереи</span>
+                </button>
+                <button class="btn btn-accent" onclick="showQR()">
+                    <span class="btn-icon">🔗</span>
+                    <span>QR-код мероприятия</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Экран камеры -->
+        <div id="cameraScreen" class="screen">
+            <div class="camera-container">
+                <video id="camera" autoplay playsinline></video>
+                <div class="camera-frame">
+                    <div class="corner tl"></div>
+                    <div class="corner tr"></div>
+                    <div class="corner bl"></div>
+                    <div class="corner br"></div>
+                </div>
+            </div>
+            <div class="camera-buttons">
+                <button class="btn-circle" onclick="capturePhoto()">
+                    <span class="capture-inner"></span>
+                </button>
+                <button class="btn-switch" onclick="switchCamera()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M20 7h-3.5L15 5H9L7.5 7H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2z"/>
+                        <circle cx="12" cy="13" r="3"/>
+                    </svg>
+                </button>
+            </div>
+            <button class="btn-back" onclick="goBack()">← Назад</button>
+            <input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="handleGallery(event)">
+        </div>
+
+        <!-- Экран превью -->
+        <div id="previewScreen" class="screen">
+            <h2 class="screen-title">Ваше фото</h2>
+            <div class="preview-container">
+                <img id="preview" src="" alt="Превью">
+            </div>
+            <div class="preview-actions">
+                <button class="btn btn-outline" onclick="retake()">🔄 Переснять</button>
+                <button class="btn btn-send" id="sendBtn" onclick="sendToPhotographer()">
+                    💌 Отправить фотографу
+                </button>
+            </div>
+        </div>
+
+        <!-- Экран статуса -->
+        <div id="statusScreen" class="screen">
+            <div class="status-card" id="statusCard">
+                <div class="status-icon" id="statusIcon"></div>
+                <h2 id="statusTitle"></h2>
+                <p id="statusText"></p>
+                <button class="btn btn-primary" onclick="goToMain()" id="statusBtn">
+                    Сделать ещё фото
+                </button>
+            </div>
+        </div>
+
+        <!-- Экран QR-кода -->
+        <div id="qrScreen" class="screen">
+            <h2 class="screen-title">QR-код мероприятия</h2>
+            <div class="qr-container">
+                <div id="qrcode"></div>
+                <p class="qr-url">https://telegra.ph/Vasha-ssylka</p>
+            </div>
+            <button class="btn btn-primary" onclick="goBack()">← Назад</button>
+        </div>
+    </div>
+
+    <script src="qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
